@@ -12,22 +12,28 @@ import { singleBlogDetails } from '@/app/redux/slices/singleBlogSlice'
 import OtherPosts from './OtherPosts'
 
 const page = ({ params }) => {
-    const id = params.id
+    const paramId = React.use(params)
     const dispatch = useDispatch()
 
     const blogDetail = useSelector(state => state.singleBlog)
     const { blogDetails, error } = blogDetail
-    const [imgSrc, setImgSrc] = useState(`${api}/uploads/${blogDetails?.image}`);
+    // const [imgSrc, setImgSrc] = useState(`${api}/uploads/${blogDetails?.image}`);
+    const [imgSrc, setImgSrc] = useState(
+        blogDetails?.image?.startsWith('http')
+            ? blogDetails?.image // Cloudinary (or any remote URL)
+            : `${api}/uploads/${blogDetails?.image}` // Backend local upload
+    );
+
 
     const allBlogs = useSelector(state => state.allBlogs)
     const { allPosts, loading } = allBlogs
     const blogs = allPosts?.map((item) => item?.blogs)
-    const resentPosts = blogs?.map((elem) => elem?.filter((item) => item._id !== id ? item : null))
+    const resentPosts = blogs?.map((elem) => elem?.filter((item) => item._id !== paramId.id ? item : null))
 
     useEffect(() => {
         dispatch(allBlogApi())
-        dispatch(singleBlogDetails(id))
-    }, [id, dispatch, blogDetails?.comments])
+        dispatch(singleBlogDetails(paramId.id))
+    }, [paramId.id, dispatch, blogDetails?.comments])
 
 
     return (

@@ -5,9 +5,15 @@ import style from './home.module.scss'
 import Image from 'next/image'
 import { api } from '@/app/apiEndpoint'
 const BlogCard = ({ item }) => {
-    // i am storing image path in state because i want to change src path when real image fails to load 
+    console.log(item.image)
+    // i am storing image path in state because i want to change src path when real image fails to load
     // in nextjs src cannot be modified directly
-    const [imgSrc, setImgSrc] = useState(`${api}/uploads/${item?.image}`);
+
+    const [imgSrc, setImgSrc] = useState(
+        item?.image?.startsWith('http')
+            ? item.image // Cloudinary (or any remote URL)
+            : `${api}/uploads/${item?.image}` // Backend local upload
+    );
     return (
         <Link href={`/blog/${item?._id}`} className={style.link_blog} >
             <div className={style.img_container}>

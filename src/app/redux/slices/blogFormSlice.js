@@ -10,6 +10,7 @@ const initialState = {
 
 export const createBlogApi = createAsyncThunk("createdBlog/createBlogApi", async ({ formData }) => {
     const { data } = await axios.post(`${api}/user/blog/create-post`, formData)
+    console.log(data)
     localStorage.setItem('blogId', data?.newPost?._id)
     setTimeout(() => {
         localStorage.removeItem('blogId')
@@ -17,8 +18,8 @@ export const createBlogApi = createAsyncThunk("createdBlog/createBlogApi", async
     return data
 })
 
-export const updateSingleBlogsApi = createAsyncThunk("createdBlog/updateSingleBlogsApi", async ({ id, title, value }) => {
-    const { data } = await axios.put(`${api}/user/blog/update/${id}`, { title, value })
+export const updateSingleBlogsApi = createAsyncThunk("createdBlog/updateSingleBlogsApi", async ({ id, title, content }) => {
+    const { data } = await axios.put(`${api}/user/blog/update/${id}`, { title, content })
     return data
 })
 

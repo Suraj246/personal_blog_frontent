@@ -63,7 +63,7 @@ const Create_Post = () => {
 
         dispatch(createBlogApi({ formData }))
             .then((res) => {
-                // console.log("success", res?.payload?.newPost?._id);
+                // console.log("success", res);
                 const blogId = res?.payload?.newPost?._id
                 if (res) {
                     axios.post(`${api}/user/blog/store-post-to-each-user`, {
@@ -71,7 +71,6 @@ const Create_Post = () => {
                     })
                         .then((res) => { console.log(res); })
                         .catch((err) => { return err })
-
                 }
             })
         setInput({ title: "" })
@@ -100,8 +99,8 @@ const Create_Post = () => {
             <CreatePostForm updateBlogDetails={updateBlogDetails}
                 input={input}
                 setInput={setInput}
-                value={content}
-                setValue={setContent}
+                content={content}
+                setContent={setContent}
                 inputHandler={inputHandler}
                 handleSubmit={handleSubmit}
                 setImage={setImage}

@@ -7,8 +7,11 @@ import React, { useState } from 'react'
 import style from './home.module.scss'
 
 const SearchedPost = ({ item }) => {
-    const [imgSrc, setImgSrc] = useState(`${api}/uploads/${item?.image}`);
-
+    const [imgSrc, setImgSrc] = useState(
+        item?.image?.startsWith('http')
+            ? item.image // Cloudinary (or any remote URL)
+            : `${api}/uploads/${item?.image}` // Backend local upload
+    );
     return (
         <div>
             <Link href={`/blog/${item?._id}`} className={style.link_blog} >

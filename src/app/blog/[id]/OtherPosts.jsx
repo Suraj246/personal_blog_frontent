@@ -6,8 +6,11 @@ import Skeleton from 'react-loading-skeleton'
 import style from './blogScreen.module.scss'
 
 const OtherPosts = ({ item }) => {
-  const [imgSrc, setImgSrc] = useState(`${api}/uploads/${item?.image}`);
-
+  const [imgSrc, setImgSrc] = useState(
+    item?.image?.startsWith('https')
+      ? item.image // Cloudinary (or any remote URL)
+      : `${api}/uploads/${item?.image}` // Backend local upload
+  );
   return (
     <Link href={`/blog/${item._id}`} className={style.post_container} >
       <div className={style.other_post_img}>

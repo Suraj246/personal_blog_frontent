@@ -19,6 +19,7 @@ const MyBlogs = () => {
     const userData = Cookies.get('user') ? JSON.parse(Cookies.get('user')) : []
     var userId = userData?.userId
 
+
     // access current user blogs
     useEffect(() => {
         dispatch(currentUserBlogsApi(userId))
@@ -45,10 +46,17 @@ const MyBlogs = () => {
                             return (
                                 <div className={style.user_blog_container} key={idx}>
                                     <Link href={`/blog/${elem._id}`} >
-                                        <Image src={`${api}/uploads/${elem?.image}`} alt={elem?.title}
-                                            width={200} height={200}
+
+                                        <Image
+                                            src={elem?.image?.startsWith('https')
+                                                ? elem?.image
+                                                : `${api}/uploads/${elem?.image}`}
+                                            alt={elem?.title || 'Image'}
+                                            width={200}
+                                            height={200}
                                         />
                                     </Link>
+                                    {/* // onError={() => setImgSrc('/image_not_found.webp')} */}
                                     <div className={style.title_container}>
                                         <span>{elem?.title}</span>
                                         <span>{elem?.createdAt.slice(0, 10)}</span>

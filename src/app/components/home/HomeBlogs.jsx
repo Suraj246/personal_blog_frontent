@@ -54,6 +54,7 @@ const HomeBlogs = () => {
 
                             <>
                                 {postsArray?.filter((elem) => {
+                                    console.log(postsArray)
                                     if (input === elem?.title) {
                                         return elem;
                                     } else if (elem?.title.toLowerCase().includes(input)) {

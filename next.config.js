@@ -9,7 +9,25 @@ const nextConfig = {
     //     ],
     // },
     images: {
+        // remotePatterns: [
+        //     {
+        //         protocol: 'https',
+        //         hostname: 'personal-blog-backend.onrender.com',
+        //         port: '',
+        //         pathname: '/uploads/**',
+        //     },
+        // ],
         remotePatterns: [
+            {
+                protocol: 'http',
+                hostname: 'localhost',
+                port: '4000',
+                pathname: '/uploads/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'res.cloudinary.com',
+            },
             {
                 protocol: 'https',
                 hostname: 'personal-blog-backend.onrender.com',
@@ -17,14 +35,7 @@ const nextConfig = {
                 pathname: '/uploads/**',
             },
         ],
-        // remotePatterns: [
-        //     {
-        //         protocol: 'http',
-        //         hostname: 'localhost',
-        //         port: '4000',
-        //         pathname: '/uploads/**',
-        //     },
-        // ],
+
     },
 }
 
